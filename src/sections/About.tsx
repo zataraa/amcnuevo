@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import { useLanguage } from '../context/LanguageContext';
-import amcExterior from '../assets/amc/amc-exterior.jpg';
+import trustedCareImage from '../assets/amc/home-facade-amc.jpg';
 
 export default function About() {
   const { t } = useLanguage();
@@ -11,28 +11,23 @@ export default function About() {
         <Reveal>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-slate-100 shadow-xl">
             <img
-              src={amcExterior}
+              src={trustedCareImage}
               alt="AMC Hospitals exterior in Cabo San Lucas"
               className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: '50% 50%' }}
               loading="lazy"
             />
-            <div className="absolute bottom-6 left-6 right-6 rounded-2xl bg-white/90 backdrop-blur p-5 shadow-lg">
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-display font-bold text-medical-700">20+</span>
-                <span className="text-sm text-slate-600">years of excellence</span>
-              </div>
-            </div>
           </div>
         </Reveal>
 
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-medical-700">
+            <span className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] eyebrow-accent">
               {t.about.eyebrow}
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 text-balance">
+            <h2 className="mt-5 institutional-heading text-3xl sm:text-4xl md:text-5xl text-slate-900 text-balance">
               {t.about.title}
             </h2>
           </Reveal>

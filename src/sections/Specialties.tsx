@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
-import { Activity, HeartPulse, Baby, Flower2, Bone, Siren } from 'lucide-react';
+import { HeartPulse, Siren, Scissors, ScanLine, Bone, Stethoscope } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import Reveal from '../components/Reveal';
+import { Link } from '../router';
 import { useLanguage } from '../context/LanguageContext';
 
-const icons = [Activity, HeartPulse, Baby, Flower2, Bone, Siren];
+const icons = [Stethoscope, HeartPulse, Siren, Scissors, ScanLine, Bone];
 
 export default function Specialties() {
   const { t } = useLanguage();
@@ -16,9 +17,9 @@ export default function Specialties() {
           title={t.specialties.title}
           subtitle={t.specialties.subtitle}
         />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {t.specialties.items.map((s, i) => {
-            const Icon = icons[i] ?? Activity;
+            const Icon = icons[i] ?? Stethoscope;
             return (
               <Reveal key={i} delay={i * 0.05}>
                 <motion.div
@@ -39,6 +40,16 @@ export default function Specialties() {
               </Reveal>
             );
           })}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/departments"
+            className="group inline-flex items-center gap-2 rounded-full border border-medical-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition-colors hover:border-medical-300 hover:text-medical-700"
+          >
+            {t.specialties.cta}
+            <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+          </Link>
         </div>
       </div>
     </section>

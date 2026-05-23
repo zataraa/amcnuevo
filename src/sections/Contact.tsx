@@ -71,13 +71,13 @@ export default function Contact() {
           subtitle={t.contact.subtitle}
         />
 
-        <div className="mt-14 grid lg:grid-cols-5 gap-6">
+        <div className="mt-10 grid lg:grid-cols-5 gap-6">
           <Reveal className="lg:col-span-2">
             <div className="h-full rounded-3xl bg-gradient-to-br from-medical-700 to-medical-950 text-white p-8 md:p-10 flex flex-col gap-6">
               <div>
                 <h3 className="font-display text-2xl font-semibold">AMC Hospitals</h3>
                 <p className="mt-2 text-white/75 text-sm">
-                  Our patient services team is available every day to help you plan your visit.
+                  {t.contact.sidebar.description}
                 </p>
               </div>
               <div className="space-y-4">
@@ -96,7 +96,7 @@ export default function Contact() {
                 ))}
               </div>
               <div className="mt-auto pt-6 border-t border-white/10 text-xs text-white/60">
-                For emergencies please call our 24/7 line immediately.
+                {t.contact.sidebar.emergencyNote}
               </div>
             </div>
           </Reveal>
@@ -182,7 +182,7 @@ export default function Contact() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-2 text-sm"
+                      className="flex items-center gap-2 rounded-full border px-4 py-2 text-sm bg-[rgba(1,174,158,0.08)] border-[rgba(1,174,158,0.2)] text-[#01ae9e]"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       {t.contact.form.success}

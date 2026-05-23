@@ -9,7 +9,7 @@ export default function Testimonials() {
     <section className="section-y bg-white">
       <div className="container-px mx-auto max-w-7xl">
         <SectionHeader eyebrow={t.testimonials.eyebrow} title={t.testimonials.title} />
-        <div className="mt-14 grid md:grid-cols-3 gap-5">
+        <div className="mt-10 grid md:grid-cols-3 gap-5">
           {t.testimonials.items.map((tt, i) => (
             <Reveal key={i} delay={i * 0.08}>
               <figure className="h-full rounded-2xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50 p-7 relative">
@@ -26,7 +26,7 @@ export default function Testimonials() {
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-slate-900">{tt.author}</div>
-                    <div className="text-xs text-slate-500">{tt.role}</div>
+                    {tt.role ? <div className="text-xs text-slate-500">{tt.role}</div> : null}
                   </div>
                 </figcaption>
               </figure>

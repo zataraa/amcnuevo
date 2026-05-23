@@ -8,7 +8,6 @@ import {
   Zap,
 } from 'lucide-react';
 import Reveal from '../../components/Reveal';
-import SectionHeader from '../../components/SectionHeader';
 import { useLanguage } from '../../context/LanguageContext';
 
 const ICONS = [Link2, ScanLine, Users, ShieldCheck, RefreshCw, Zap];
@@ -25,26 +24,35 @@ export default function DepartmentsIntegrated() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(14,116,144,0.1) 0%, transparent 70%)',
+            'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(1,174,158,0.14) 0%, transparent 70%)',
         }}
       />
 
       <div className="relative container-px mx-auto max-w-7xl">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-medical-600/40 bg-medical-950/60 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-medical-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-medical-400" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(1,174,158,0.3)] bg-[rgba(1,174,158,0.1)] backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-amc-teal" />
               {ig.eyebrow}
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-semibold text-white text-balance">
+            <h2
+              className="mt-5 font-normal text-white text-balance leading-[1.02]"
+              style={{
+                fontFamily: 'Times New Roman, Times, serif',
+                fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+              }}
+            >
               {ig.title}
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-5 text-base md:text-lg text-slate-400 text-balance leading-relaxed">
+            <p
+              className="mt-5 text-base md:text-lg text-balance leading-relaxed"
+              style={{ color: 'rgba(255,255,255,0.92)' }}
+            >
               {ig.subtitle}
             </p>
           </Reveal>
@@ -65,13 +73,13 @@ export default function DepartmentsIntegrated() {
                   ease: [0.22, 1, 0.36, 1],
                   delay: Math.min(i * 0.07, 0.35),
                 }}
-                className="group rounded-2xl border border-white/8 bg-white/5 hover:bg-white/10 hover:border-medical-500/30 backdrop-blur p-7 transition-all duration-400"
+                className="group rounded-2xl border border-[rgba(1,174,158,0.22)] bg-white/[0.06] hover:bg-white/[0.09] hover:border-[rgba(1,174,158,0.42)] hover:shadow-[0_18px_45px_rgba(1,174,158,0.08)] backdrop-blur p-7 transition-all duration-400"
               >
-                <div className="grid place-items-center h-11 w-11 rounded-xl bg-medical-700/20 text-medical-400 group-hover:bg-medical-700/30 group-hover:text-medical-300 transition-colors mb-5">
+                <div className="grid place-items-center h-11 w-11 rounded-xl border border-[rgba(1,174,158,0.2)] bg-[rgba(1,174,158,0.18)] text-[#5ce0d3] group-hover:bg-[rgba(1,174,158,0.24)] group-hover:border-[rgba(1,174,158,0.36)] group-hover:text-white transition-colors mb-5">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-semibold text-white text-base mb-2.5">{pillar.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{pillar.description}</p>
+                <p className="text-sm text-white leading-relaxed">{pillar.description}</p>
               </motion.div>
             );
           })}

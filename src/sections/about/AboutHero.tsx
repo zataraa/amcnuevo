@@ -1,6 +1,6 @@
 import InnerPageHeader from '../../components/InnerPageHeader';
 import { useLanguage } from '../../context/LanguageContext';
-import amcExterior from '../../assets/amc/amc-exterior.jpg';
+import amcExterior from '../../assets/amc/about/about-hero-exterior.jpg';
 
 export default function AboutHero() {
   const { t } = useLanguage();

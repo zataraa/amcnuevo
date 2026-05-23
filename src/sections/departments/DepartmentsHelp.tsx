@@ -15,14 +15,14 @@ export default function DepartmentsHelp() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 px-8 md:px-14 py-14 md:py-16 text-center"
+          className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#504b4c] via-[#4a2638] to-[#2a1220] px-8 md:px-14 py-14 md:py-16 text-center"
         >
           {/* Background glow */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(14,116,144,0.18) 0%, transparent 70%)',
+                'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(1,174,158,0.16) 0%, transparent 70%)',
             }}
           />
           <div className="absolute inset-0 grid-pattern opacity-10 pointer-events-none" />
@@ -33,7 +33,7 @@ export default function DepartmentsHelp() {
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="inline-grid place-items-center h-16 w-16 rounded-2xl bg-medical-700/20 border border-medical-500/30 text-medical-300 mb-7"
+            className="inline-grid place-items-center h-16 w-16 rounded-2xl bg-[rgba(1,174,158,0.16)] border border-[rgba(1,174,158,0.24)] text-[#5ce0d3] mb-7"
           >
             <PhoneCall className="h-7 w-7" />
           </motion.div>
@@ -45,7 +45,7 @@ export default function DepartmentsHelp() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="inline-flex items-center gap-2 rounded-full border border-medical-600/40 bg-medical-950/50 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-medical-300 mb-5"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-medical-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amc-teal" />
             {h.eyebrow}
           </motion.span>
 
@@ -64,7 +64,7 @@ export default function DepartmentsHelp() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.27 }}
-            className="text-slate-300/80 text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-10"
+            className="text-white/78 text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-10"
           >
             {h.subtitle}
           </motion.p>

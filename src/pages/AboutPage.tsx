@@ -1,6 +1,7 @@
 import PageShell from '../components/PageShell';
 import AboutHero from '../sections/about/AboutHero';
 import AboutStory from '../sections/about/AboutStory';
+import AboutHistory from '../sections/about/AboutHistory';
 import AboutMission from '../sections/about/AboutMission';
 import AboutQuality from '../sections/about/AboutQuality';
 import AboutTeamPreview from '../sections/about/AboutTeamPreview';
@@ -13,6 +14,7 @@ export default function AboutPage() {
     <PageShell>
       <AboutHero />
       <AboutStory />
+      <AboutHistory />
       <AboutMission />
       <AboutQuality />
       <AboutTeamPreview />

@@ -6,7 +6,6 @@ import {
   Microscope,
   HeartHandshake,
   LifeBuoy,
-  ArrowUpRight,
 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import Reveal from '../components/Reveal';
@@ -20,7 +19,7 @@ export default function Services() {
     <section id="services" className="section-y bg-slate-50/70">
       <div className="container-px mx-auto max-w-7xl">
         <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} subtitle={t.services.subtitle} />
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {t.services.items.map((s, i) => {
             const Icon = icons[i] ?? Stethoscope;
             return (
@@ -40,10 +39,6 @@ export default function Services() {
                   </motion.div>
                   <h3 className="relative mt-5 text-lg font-semibold text-slate-900">{s.title}</h3>
                   <p className="relative mt-2 text-sm text-slate-600 leading-relaxed">{s.description}</p>
-                  <div className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-medical-700 opacity-0 group-hover:opacity-100 translate-x-[-4px] group-hover:translate-x-0 transition-all duration-300">
-                    {t.common.learnMore}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </div>
                 </motion.div>
               </Reveal>
             );

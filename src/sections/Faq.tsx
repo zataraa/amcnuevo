@@ -13,7 +13,7 @@ export default function Faq() {
     <section id="faq" className="section-y bg-slate-50/70">
       <div className="container-px mx-auto max-w-4xl">
         <SectionHeader eyebrow={t.faq.eyebrow} title={t.faq.title} />
-        <div className="mt-12 space-y-3">
+        <div className="mt-10 space-y-3">
           {t.faq.items.map((item, i) => {
             const isOpen = open === i;
             return (

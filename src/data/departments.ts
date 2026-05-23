@@ -410,3 +410,282 @@ export const departments: Department[] = [
     ctaLabel: 'Contact Care Coordination',
   },
 ];
+
+export type MedicalSpecialty = {
+  id: string;
+  slug: string;
+  name: string;
+  iconName: string;
+  shortDescription: string;
+  overview: string;
+  commonCareAreas: string[];
+  whenPatientsMayNeed: string[];
+  relatedServices: string[];
+};
+
+export const medicalSpecialties: MedicalSpecialty[] = [
+  {
+    id: 'general-medicine',
+    slug: 'general-medicine',
+    name: 'General Medicine',
+    iconName: 'Stethoscope',
+    shortDescription:
+      'Preventive care, diagnosis, and treatment of common health conditions, serving as the primary point of care for patients of all ages.',
+    overview:
+      'General Medicine is often the first point of contact for patients who need clear direction, clinical evaluation, or ongoing support for everyday health concerns.',
+    commonCareAreas: ['Preventive care', 'Initial diagnosis', 'Routine follow-up'],
+    whenPatientsMayNeed: ['New or unexplained symptoms', 'Annual checkups', 'Care coordination'],
+    relatedServices: ['Medical consultations', 'Preventive checkups', 'Laboratory testing'],
+  },
+  {
+    id: 'plastic-surgery',
+    slug: 'plastic-surgery',
+    name: 'Plastic Surgery',
+    iconName: 'Scissors',
+    shortDescription:
+      'Reconstructive, restorative, and aesthetic surgical care focused on appearance, function, and patient confidence.',
+    overview:
+      'Plastic Surgery combines reconstructive and aesthetic procedures with a careful emphasis on both function and appearance.',
+    commonCareAreas: ['Reconstructive procedures', 'Soft tissue repair', 'Post-surgical planning'],
+    whenPatientsMayNeed: ['Restorative or cosmetic goals', 'Tissue or skin repair', 'Post-injury reconstruction'],
+    relatedServices: ['Surgery', 'Recovery support', 'Imaging support'],
+  },
+  {
+    id: 'neurology',
+    slug: 'neurology',
+    name: 'Neurology',
+    iconName: 'Brain',
+    shortDescription:
+      'Diagnosis and care for conditions affecting the brain, spinal cord, nerves, and neurological function.',
+    overview:
+      'Neurology focuses on disorders of the nervous system and helps patients understand symptoms that affect movement, sensation, memory, or coordination.',
+    commonCareAreas: ['Headache evaluation', 'Nerve disorders', 'Neurological follow-up'],
+    whenPatientsMayNeed: ['Seizures or persistent headaches', 'Weakness or numbness', 'Neurological changes'],
+    relatedServices: ['Radiology', 'Emergency medicine', 'Rehabilitation'],
+  },
+  {
+    id: 'oncology',
+    slug: 'oncology',
+    name: 'Oncology',
+    iconName: 'Ribbon',
+    shortDescription:
+      'Prevention, diagnosis, treatment guidance, and coordinated support for patients facing cancer-related conditions.',
+    overview:
+      'Oncology supports patients through cancer-related evaluation, planning, and coordinated care with a focus on clarity, support, and continuity.',
+    commonCareAreas: ['Diagnostic review', 'Treatment planning', 'Ongoing coordination'],
+    whenPatientsMayNeed: ['Suspicious findings', 'Cancer follow-up', 'Specialist guidance'],
+    relatedServices: ['Laboratory testing', 'Diagnostic imaging', 'Specialty consultations'],
+  },
+  {
+    id: 'pulmonology',
+    slug: 'pulmonology',
+    name: 'Pulmonology',
+    iconName: 'Wind',
+    shortDescription:
+      'Care for respiratory conditions affecting the lungs and breathing system, helping patients breathe easier and maintain pulmonary health.',
+    overview:
+      'Pulmonology addresses breathing and lung health with diagnostic and treatment support for both acute and ongoing respiratory conditions.',
+    commonCareAreas: ['Breathing evaluation', 'Lung function support', 'Respiratory follow-up'],
+    whenPatientsMayNeed: ['Shortness of breath', 'Persistent cough', 'Respiratory disease management'],
+    relatedServices: ['Radiology', 'Emergency medicine', 'Respiratory therapy'],
+  },
+  {
+    id: 'cardiology-specialty',
+    slug: 'cardiology-specialty',
+    name: 'Cardiology',
+    iconName: 'HeartPulse',
+    shortDescription:
+      'Evaluation and management of heart and circulatory conditions, with a focus on prevention, diagnosis, and treatment planning.',
+    overview:
+      'Cardiology provides assessment and management for conditions affecting the heart and circulation, with prevention and timely diagnosis at the center of care.',
+    commonCareAreas: ['Heart health evaluation', 'Cardiovascular risk', 'Ongoing monitoring'],
+    whenPatientsMayNeed: ['Chest symptoms', 'Blood pressure concerns', 'Heart follow-up'],
+    relatedServices: ['Interventional cardiology', 'Diagnostic imaging', 'Emergency care'],
+  },
+  {
+    id: 'general-surgery-specialty',
+    slug: 'general-surgery-specialty',
+    name: 'General Surgery',
+    iconName: 'Scissors',
+    shortDescription:
+      'Surgical treatment for conditions affecting the abdomen, digestive system, soft tissues, and other organs.',
+    overview:
+      'General Surgery covers a broad range of procedures that require careful surgical evaluation, planning, and recovery support.',
+    commonCareAreas: ['Abdominal surgery', 'Soft tissue procedures', 'Pre- and post-operative care'],
+    whenPatientsMayNeed: ['Surgical assessment', 'Abdominal pain', 'Procedural planning'],
+    relatedServices: ['Surgery', 'Anesthesiology', 'Hospitalization'],
+  },
+  {
+    id: 'neurosurgery',
+    slug: 'neurosurgery',
+    name: 'Neurosurgery',
+    iconName: 'Brain',
+    shortDescription:
+      'Surgical care for selected brain, spine, and nervous system conditions requiring advanced specialist intervention.',
+    overview:
+      'Neurosurgery focuses on selected conditions of the brain, spine, and nervous system that require precise surgical intervention.',
+    commonCareAreas: ['Brain surgery', 'Spine surgery', 'Nervous system intervention'],
+    whenPatientsMayNeed: ['Complex neurological conditions', 'Spine concerns', 'Surgical referral'],
+    relatedServices: ['Radiology', 'Emergency medicine', 'Rehabilitation'],
+  },
+  {
+    id: 'urology',
+    slug: 'urology',
+    name: 'Urology',
+    iconName: 'FlaskConical',
+    shortDescription:
+      'Diagnosis and treatment of urinary tract and male reproductive system conditions, including kidney, bladder, prostate, and related concerns.',
+    overview:
+      'Urology supports urinary tract health and related conditions with diagnosis, treatment, and follow-up care.',
+    commonCareAreas: ['Kidney and bladder care', 'Prostate concerns', 'Urinary tract evaluation'],
+    whenPatientsMayNeed: ['Urinary symptoms', 'Kidney or bladder concerns', 'Prostate follow-up'],
+    relatedServices: ['Laboratory testing', 'Radiology', 'Specialty consultations'],
+  },
+  {
+    id: 'radiology-specialty',
+    slug: 'radiology-specialty',
+    name: 'Radiology',
+    iconName: 'ScanLine',
+    shortDescription:
+      'Advanced imaging support for accurate diagnosis and timely treatment planning.',
+    overview:
+      'Radiology provides the imaging support that helps physicians move from symptoms to clear diagnosis and treatment planning.',
+    commonCareAreas: ['X-rays', 'CT imaging', 'Diagnostic reporting'],
+    whenPatientsMayNeed: ['Imaging referral', 'Injury assessment', 'Treatment planning'],
+    relatedServices: ['X-rays', 'CT scans', 'Diagnostic imaging'],
+  },
+  {
+    id: 'nephrology',
+    slug: 'nephrology',
+    name: 'Nephrology',
+    iconName: 'ShieldCheck',
+    shortDescription:
+      'Care for kidney function, renal disorders, and long-term management to protect renal health.',
+    overview:
+      'Nephrology focuses on kidney function, renal health, and long-term management for patients who require ongoing support.',
+    commonCareAreas: ['Kidney function', 'Renal disorders', 'Ongoing renal monitoring'],
+    whenPatientsMayNeed: ['Kidney concerns', 'Dialysis support', 'Renal follow-up'],
+    relatedServices: ['Hemodialysis', 'Laboratory testing', 'Internal medicine'],
+  },
+  {
+    id: 'respiratory-therapy',
+    slug: 'respiratory-therapy',
+    name: 'Respiratory Therapy',
+    iconName: 'Activity',
+    shortDescription:
+      'Support for patients with breathing difficulties through specialized therapies and respiratory care.',
+    overview:
+      'Respiratory Therapy supports patients who need assistance with breathing, airway care, or lung function support.',
+    commonCareAreas: ['Breathing support', 'Therapeutic assistance', 'Lung function care'],
+    whenPatientsMayNeed: ['Breathing difficulty', 'Recovery support', 'Respiratory care'],
+    relatedServices: ['Emergency medicine', 'Pulmonology', 'Hospital care'],
+  },
+  {
+    id: 'ent',
+    slug: 'otorhinolaryngology-ent',
+    name: 'Otorhinolaryngology (ENT)',
+    iconName: 'Users',
+    shortDescription:
+      'Diagnosis and treatment of ear, nose, and throat conditions, including hearing, sinus, voice, and swallowing concerns.',
+    overview:
+      'ENT care supports conditions affecting the ear, nose, throat, hearing, voice, and swallowing with focused evaluation and treatment.',
+    commonCareAreas: ['Ear and hearing care', 'Sinus and nasal issues', 'Voice and swallowing'],
+    whenPatientsMayNeed: ['Hearing changes', 'Sinus concerns', 'Throat or voice issues'],
+    relatedServices: ['General medicine', 'Radiology', 'Specialty consultations'],
+  },
+  {
+    id: 'traumatology-orthopedics',
+    slug: 'traumatology-orthopedics',
+    name: 'Traumatology & Orthopedics',
+    iconName: 'Bone',
+    shortDescription:
+      'Diagnosis, treatment, and rehabilitation of bone, joint, muscle, and musculoskeletal injuries.',
+    overview:
+      'Traumatology & Orthopedics cares for injuries and conditions affecting bones, joints, muscles, and movement.',
+    commonCareAreas: ['Fracture care', 'Joint conditions', 'Musculoskeletal recovery'],
+    whenPatientsMayNeed: ['Injury or trauma', 'Joint pain', 'Mobility concerns'],
+    relatedServices: ['Surgery', 'Radiology', 'Therapy & rehabilitation'],
+  },
+  {
+    id: 'internal-medicine-specialty',
+    slug: 'internal-medicine-specialty',
+    name: 'Internal Medicine',
+    iconName: 'Stethoscope',
+    shortDescription:
+      'Comprehensive adult medical care focused on prevention, diagnosis, and management of complex or chronic conditions.',
+    overview:
+      'Internal Medicine delivers comprehensive adult care for prevention, diagnosis, and the management of complex or chronic conditions.',
+    commonCareAreas: ['Adult care', 'Chronic disease management', 'Preventive review'],
+    whenPatientsMayNeed: ['Complex symptoms', 'Long-term monitoring', 'Adult health evaluation'],
+    relatedServices: ['Laboratory testing', 'Medical consultations', 'Preventive care'],
+  },
+  {
+    id: 'interventional-cardiology',
+    slug: 'interventional-cardiology',
+    name: 'Interventional Cardiology',
+    iconName: 'HeartPulse',
+    shortDescription:
+      'Minimally invasive procedures for selected coronary and vascular conditions, supporting blood flow and cardiovascular care.',
+    overview:
+      'Interventional Cardiology uses minimally invasive procedures to support selected heart and vascular conditions.',
+    commonCareAreas: ['Coronary procedures', 'Vascular support', 'Cardiovascular intervention'],
+    whenPatientsMayNeed: ['Specialist cardiac procedures', 'Blood flow concerns', 'Advanced heart care'],
+    relatedServices: ['Cardiology', 'Radiology', 'Emergency medicine'],
+  },
+  {
+    id: 'interventional-radiology',
+    slug: 'interventional-radiology',
+    name: 'Interventional Radiology',
+    iconName: 'ScanLine',
+    shortDescription:
+      'Image-guided minimally invasive procedures designed to treat conditions with less pain, shorter recovery times, and reduced need for open surgery.',
+    overview:
+      'Interventional Radiology combines imaging guidance with minimally invasive procedures to treat selected conditions more efficiently.',
+    commonCareAreas: ['Image-guided procedures', 'Minimally invasive treatment', 'Recovery-focused intervention'],
+    whenPatientsMayNeed: ['Procedure planning', 'Less invasive treatment', 'Specialist imaging guidance'],
+    relatedServices: ['Radiology', 'Surgery', 'Laboratory testing'],
+  },
+  {
+    id: 'anesthesiology',
+    slug: 'anesthesiology',
+    name: 'Anesthesiology',
+    iconName: 'ShieldCheck',
+    shortDescription:
+      'Patient comfort and safety before, during, and after procedures through anesthesia care and vital-sign monitoring.',
+    overview:
+      'Anesthesiology supports procedure safety and patient comfort before, during, and after treatment with close monitoring.',
+    commonCareAreas: ['Procedure preparation', 'Vital-sign monitoring', 'Comfort and safety'],
+    whenPatientsMayNeed: ['Planned surgery', 'Procedural support', 'Perioperative monitoring'],
+    relatedServices: ['Surgery', 'Hospitalization', 'Emergency care'],
+  },
+  {
+    id: 'emergency-medicine-specialty',
+    slug: 'emergency-medicine-specialty',
+    name: 'Emergency Medicine',
+    iconName: 'Siren',
+    shortDescription:
+      'Immediate care for urgent illnesses and injuries, with rapid assessment, stabilization, and treatment support.',
+    overview:
+      'Emergency Medicine provides rapid assessment, stabilization, and treatment support for urgent illnesses and injuries.',
+    commonCareAreas: ['Urgent assessment', 'Stabilization', 'Immediate treatment support'],
+    whenPatientsMayNeed: ['Sudden symptoms', 'Injury or trauma', 'Time-sensitive care'],
+    relatedServices: ['Emergency care', 'Radiology', 'Laboratory testing'],
+  },
+  {
+    id: 'therapy-rehabilitation',
+    slug: 'therapy-rehabilitation',
+    name: 'Therapy & Rehabilitation',
+    iconName: 'Activity',
+    shortDescription:
+      'Physical and specialized therapies that help patients regain strength, mobility, and independence after illness, injury, or surgery.',
+    overview:
+      'Therapy & Rehabilitation helps patients regain strength, mobility, and independence after illness, injury, or surgery.',
+    commonCareAreas: ['Mobility support', 'Physical therapy', 'Recovery planning'],
+    whenPatientsMayNeed: ['Post-treatment recovery', 'Mobility loss', 'Rehabilitation support'],
+    relatedServices: ['Orthopedics', 'General surgery', 'Hospital follow-up'],
+  },
+];
+
+export function getMedicalSpecialtyById(id: string) {
+  return medicalSpecialties.find((specialty) => specialty.id === id) ?? null;
+}

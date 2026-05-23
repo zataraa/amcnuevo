@@ -3,15 +3,17 @@ import { ArrowRight, Building2, CheckCircle2, ChevronDown, Users } from 'lucide-
 import { useState } from 'react';
 import { Link } from '../../router';
 import { serviceRows } from '../../data/services';
+import { serviceRowsEs } from '../../data/services.es';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function ServicesEditorialList() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const editorial = t.servicesPage.editorial;
+  const rows = lang === 'es' ? serviceRowsEs : serviceRows;
   const [openId, setOpenId] = useState<string | null>(serviceRows[0]?.id ?? null);
 
   return (
-    <section className="section-y bg-white overflow-hidden">
+    <section className="py-14 md:py-18 lg:py-20 bg-white overflow-hidden">
       <div className="container-px mx-auto max-w-[1240px]">
         <div className="max-w-4xl">
           <motion.span
@@ -19,9 +21,9 @@ export default function ServicesEditorialList() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-medical-700"
+            className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] eyebrow-accent"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-medical-500" />
+            <span className="h-1.5 w-1.5 rounded-full eyebrow-dot" />
             {editorial.eyebrow}
           </motion.span>
 
@@ -30,8 +32,8 @@ export default function ServicesEditorialList() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.05, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 font-display font-bold text-slate-900 leading-[0.98] text-balance"
-            style={{ fontSize: 'clamp(2.35rem, 5vw, 4.55rem)' }}
+            className="mt-6 institutional-heading text-slate-900 leading-[0.98] text-balance"
+            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}
           >
             {editorial.title}
           </motion.h2>
@@ -46,7 +48,7 @@ export default function ServicesEditorialList() {
         />
 
         <div className="mt-3">
-          {serviceRows.map((row, index) => {
+          {rows.map((row, index) => {
             const open = openId === row.id;
 
             return (
@@ -56,38 +58,47 @@ export default function ServicesEditorialList() {
                 initial={{ opacity: 0, y: 28, scale: 0.985 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{
-                  duration: 0.95,
-                  delay: Math.min(index * 0.11, 0.55),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -2 }}
-                className="group border-b border-slate-200/90"
+              transition={{
+                duration: 0.95,
+                delay: Math.min(index * 0.11, 0.55),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={{ y: -2 }}
+                className={`group border-b border-slate-200/90 rounded-[1.1rem] transition-colors duration-500 ${
+                  open ? 'bg-slate-50/70' : 'hover:bg-slate-50/60'
+                }`}
               >
                 <button
+                  type="button"
                   onClick={() => setOpenId(open ? null : row.id)}
-                  className="w-full text-left py-8 md:py-10 transition-colors duration-500 group-hover:bg-slate-50/30 rounded-[1rem]"
+                  className="w-full cursor-pointer text-left py-8 md:py-10 px-3 sm:px-5 transition-all duration-500 rounded-[1.1rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-medical-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                   aria-expanded={open}
                 >
                   <div className="grid grid-cols-1 gap-6 md:grid-cols-[96px_minmax(0,1.25fr)_minmax(0,1fr)_72px] md:items-start">
-                    <div className="font-display text-[2rem] md:text-[2.2rem] font-semibold text-slate-200 transition-transform duration-500 group-hover:translate-x-0.5">
+                    <div className="font-display text-[2rem] md:text-[2.2rem] font-semibold text-medical-700 transition-all duration-500 group-hover:translate-x-0.5">
                       {row.number}
                     </div>
 
                     <div>
-                      <h3 className="text-[1.6rem] md:text-[1.9rem] font-semibold tracking-tight text-slate-900 transition-transform duration-500 group-hover:translate-x-1">
+                      <h3 className="text-[1.6rem] md:text-[1.9rem] font-semibold tracking-tight text-slate-900 transition-all duration-500 group-hover:translate-x-1 group-hover:text-medical-950">
                         {row.title}
                       </h3>
                     </div>
 
-                    <p className="text-sm md:text-[15px] leading-relaxed text-slate-500 md:pt-1 max-w-[36ch] transition-transform duration-500 group-hover:translate-x-0.5">
+                    <p className="text-sm md:text-[15px] leading-relaxed text-slate-500 md:pt-1 max-w-[36ch] transition-all duration-500 group-hover:translate-x-0.5">
                       {row.description}
                     </p>
 
                     <div className="md:justify-self-end">
-                      <span className="grid place-items-center h-12 w-12 rounded-full border border-slate-200 text-slate-700 transition-all duration-700 group-hover:border-medical-300 group-hover:text-medical-700 group-hover:bg-medical-50 group-hover:scale-110">
+                      <span
+                        className={`grid place-items-center h-14 w-14 rounded-full border transition-all duration-700 ${
+                          open
+                            ? 'border-medical-500 bg-medical-50 text-medical-700 shadow-[0_10px_30px_rgba(117,63,84,0.14)]'
+                            : 'border-slate-300 bg-white text-slate-700 group-hover:border-medical-400 group-hover:bg-medical-50 group-hover:text-medical-700 group-hover:scale-110'
+                        }`}
+                      >
                         <motion.span
-                          animate={{ rotate: open ? 90 : 0 }}
+                          animate={{ rotate: open ? 90 : 0, x: open ? 1 : 0 }}
                           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                         >
                           <ArrowRight className="h-4 w-4" />
@@ -107,7 +118,7 @@ export default function ServicesEditorialList() {
                       transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-8 md:pb-10">
+                      <div className="pb-8 md:pb-10 px-3 sm:px-5">
                         <div className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50/80 p-5 sm:p-6 md:p-8">
                           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">
                             <ChevronDown className="h-3.5 w-3.5" />

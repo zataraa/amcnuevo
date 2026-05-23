@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import Reveal from '../../components/Reveal';
 import { useLanguage } from '../../context/LanguageContext';
-import amcRoom from '../../assets/amc/amc-room.jpg';
+import amcRoom from '../../assets/amc/about/about-story-room.jpg';
 
 export default function AboutStory() {
   const { t } = useLanguage();
@@ -16,14 +16,14 @@ export default function AboutStory() {
           {/* Text column */}
           <div className="order-2 lg:order-1">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-medical-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-medical-500" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] eyebrow-accent">
+                <span className="h-1.5 w-1.5 rounded-full eyebrow-dot" />
                 {s.eyebrow}
               </span>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <h2 className="mt-5 font-display font-bold text-slate-900 leading-tight text-balance"
+              <h2 className="mt-5 institutional-heading-soft text-slate-900 leading-tight text-balance"
                 style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)' }}>
                 {s.title}
               </h2>

@@ -80,17 +80,17 @@ export default function DepartmentModal({ department: dept, onClose, labels }: P
               className="absolute inset-0 opacity-10"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle at 70% 50%, rgba(14,116,144,0.6) 0%, transparent 60%)',
+                  'radial-gradient(circle at 70% 50%, rgba(1,174,158,0.5) 0%, transparent 60%)',
               }}
             />
             <span className="relative inline-flex items-center gap-1.5 rounded-full bg-medical-700/70 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-medical-300" />
+              <span className="h-1.5 w-1.5 rounded-full bg-amc-teal" />
               Medical Department
             </span>
             <h2 className="relative font-display font-bold text-white text-2xl sm:text-3xl leading-tight">
               {dept.name}
             </h2>
-            <p className="relative mt-3 text-slate-300 text-sm leading-relaxed max-w-lg">
+            <p className="relative mt-3 text-white/78 text-sm leading-relaxed max-w-lg">
               {dept.fullDescription}
             </p>
           </div>

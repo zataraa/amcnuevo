@@ -11,11 +11,11 @@ export default function ServicesCTA() {
   const cta = t.servicesPage.cta;
 
   return (
-    <section className="section-y bg-white overflow-hidden">
+    <section className="py-10 md:py-12 lg:py-14 bg-white overflow-hidden">
       <div className="container-px mx-auto max-w-5xl">
         <Reveal>
           <motion.div
-            className="relative overflow-hidden rounded-3xl bg-slate-950 px-8 py-14 md:px-16 md:py-20 text-center"
+            className="relative overflow-hidden rounded-3xl border border-[rgba(1,174,158,0.18)] bg-slate-950 px-8 py-12 md:px-16 md:py-16 text-center"
             initial={{ opacity: 0, y: 34, scale: 0.985, filter: 'blur(6px)' }}
             whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, margin: '-70px' }}
@@ -38,15 +38,15 @@ export default function ServicesCTA() {
 
             <div className="relative z-10">
               <Reveal>
-                <span className="inline-flex items-center gap-2 rounded-full border border-medical-600/40 bg-medical-950/60 backdrop-blur px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-medical-300 mb-8">
-                  <span className="h-1.5 w-1.5 rounded-full bg-medical-400" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(1,174,158,0.3)] bg-[rgba(1,174,158,0.1)] backdrop-blur px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-white/90 mb-8">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amc-teal" />
                   {cta.eyebrow}
                 </span>
               </Reveal>
 
               <Reveal delay={0.1}>
                 <h2
-                  className="font-display font-bold text-white leading-tight text-balance mx-auto"
+                  className="institutional-heading-soft text-white leading-tight text-balance mx-auto"
                   style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', maxWidth: '720px' }}
                 >
                   {cta.title}
@@ -54,13 +54,13 @@ export default function ServicesCTA() {
               </Reveal>
 
               <Reveal delay={0.18}>
-                <p className="mt-5 text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                <p className="mt-5 text-white max-w-2xl mx-auto leading-relaxed">
                   {cta.subtitle}
                 </p>
               </Reveal>
 
               <Reveal delay={0.26}>
-                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <div className="mt-10 flex items-center justify-center">
                   <MotionLink
                     to="/contact"
                     whileHover={{ y: -3, scale: 1.02 }}
@@ -70,15 +70,6 @@ export default function ServicesCTA() {
                   >
                     {cta.primary}
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
-                  </MotionLink>
-                  <MotionLink
-                    to="/contact"
-                    whileHover={{ y: -3, scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 backdrop-blur px-8 py-4 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/40 transition-all duration-500"
-                  >
-                    {cta.secondary}
                   </MotionLink>
                 </div>
               </Reveal>

@@ -5,7 +5,7 @@ import { LANGUAGES, Lang } from '../i18n';
 type Props = { compact?: boolean };
 
 export default function LanguageSwitcher({ compact = false }: Props) {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
 
   return (
     <div
@@ -13,7 +13,7 @@ export default function LanguageSwitcher({ compact = false }: Props) {
         compact ? 'text-xs' : 'text-[13px]'
       }`}
       role="group"
-      aria-label="Language selector"
+      aria-label={t.common.languageSelector}
     >
       {LANGUAGES.map((l) => {
         const active = lang === l.code;

@@ -31,7 +31,7 @@ export default function Stats() {
     <section className="section-y bg-white">
       <div className="container-px mx-auto max-w-7xl">
         <SectionHeader eyebrow={t.stats.eyebrow} title={t.stats.title} />
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-5">
           {t.stats.items.map((s, i) => (
             <motion.div
               key={i}

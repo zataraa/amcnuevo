@@ -16,7 +16,7 @@ export default function AboutMission() {
         <SectionHeader eyebrow={m.eyebrow} title={m.title} />
 
         {/* Mission + Vision — 2 col */}
-        <div className="mt-14 grid md:grid-cols-2 gap-6">
+        <div className="mt-10 grid md:grid-cols-2 gap-6">
           {/* Mission */}
           <Reveal delay={0.05}>
             <motion.div
@@ -65,39 +65,42 @@ export default function AboutMission() {
           </Reveal>
         </div>
 
-        {/* Values — 4 col */}
-        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Values */}
+        <div className="mt-12">
           <Reveal delay={0.05}>
-            <div className="col-span-full sm:col-span-2 lg:col-span-1">
-              <div className="flex items-center gap-3 mb-4 pt-2">
-                <div className="h-px flex-1 bg-slate-200" />
-                <div className="inline-flex items-center gap-2 rounded-full border border-medical-100 bg-medical-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-medical-700">
-                  <Gem className="h-3.5 w-3.5" />
-                  {m.values.label}
-                </div>
-                <div className="h-px flex-1 bg-slate-200" />
-              </div>
+            <div className="text-center">
+              <div className="mx-auto mb-4 grid place-items-center h-12 w-12 rounded-2xl bg-medical-50 text-medical-700 border border-medical-100">
+              <Gem className="h-6 w-6" />
+            </div>
+              <h3
+                className="institutional-heading-soft text-slate-900 font-normal tracking-tight text-balance"
+                style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}
+              >
+                {m.values.label}
+              </h3>
             </div>
           </Reveal>
 
-          {m.values.items.map((v, i) => {
-            const Icon = valueIcons[i] ?? Star;
-            return (
-              <Reveal key={i} delay={0.08 + i * 0.07}>
-                <motion.div
-                  className="rounded-2xl bg-white border border-slate-200/70 p-7 hover:shadow-xl hover:border-medical-200 transition-all duration-500 h-full"
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="grid place-items-center h-11 w-11 rounded-xl bg-medical-50 text-medical-600 mb-5">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="font-semibold text-slate-900 mb-2">{v.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{v.description}</p>
-                </motion.div>
-              </Reveal>
-            );
-          })}
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {m.values.items.map((v, i) => {
+              const Icon = valueIcons[i] ?? Star;
+              return (
+                <Reveal key={i} delay={0.1 + i * 0.07}>
+                  <motion.div
+                    className="rounded-2xl bg-white border border-slate-200/70 p-7 hover:shadow-xl hover:border-medical-200 transition-all duration-500 h-full"
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <div className="grid place-items-center h-11 w-11 rounded-xl bg-medical-50 text-medical-600 mb-5">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h4 className="font-semibold text-slate-900 mb-2">{v.title}</h4>
+                    <p className="text-sm text-slate-600 leading-relaxed">{v.description}</p>
+                  </motion.div>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

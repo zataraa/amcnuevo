@@ -12,20 +12,19 @@ type NavLink = {
   to: string;
 };
 
-const links: NavLink[] = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Departments', to: '/departments' },
-  { label: 'Services', to: '/services' },
-  { label: 'Our Doctors', to: '/doctors' },
-  { label: 'Contact Us', to: '/contact' },
-];
-
 export default function Navbar() {
   const { t } = useLanguage();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const links: NavLink[] = [
+    { label: t.nav.home, to: '/' },
+    { label: t.nav.about, to: '/about' },
+    { label: t.nav.specialties, to: '/medical-specialties' },
+    { label: t.nav.services, to: '/services' },
+    { label: t.nav.facilities, to: '/our-facilities' },
+    { label: t.nav.contact, to: '/contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -101,7 +100,7 @@ export default function Navbar() {
               to="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-medical-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-medical-900/20 hover:bg-medical-800 transition-colors"
             >
-              {scrolled ? t.nav.cta : 'request an appointment'}
+              {scrolled ? t.nav.cta : t.nav.appointment}
               {scrolled && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
             </Link>
           </div>
@@ -113,7 +112,7 @@ export default function Navbar() {
                 : 'bg-slate-300/40 border border-white/40 text-slate-800'
             }`}
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label={t.common.openMenu}
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -147,7 +146,7 @@ export default function Navbar() {
                 <button
                   onClick={() => setOpen(false)}
                   className="grid place-items-center h-10 w-10 rounded-full border border-slate-200"
-                  aria-label="Close menu"
+                  aria-label={t.common.closeMenu}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -175,7 +174,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-center gap-2 w-full rounded-full bg-medical-700 px-5 py-3 text-sm font-semibold text-white hover:bg-medical-800 transition-colors"
                 >
-                  request an appointment
+                  {t.nav.appointment}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

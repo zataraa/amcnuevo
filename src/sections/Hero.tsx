@@ -51,14 +51,18 @@ export default function Hero() {
       >
         <img
           src={heroImg}
-          alt="Doctor forming a heart shape with hands"
+          alt={t.hero.imageAlt}
           className="h-full w-full object-cover object-top"
           loading="eager"
         />
       </motion.div>
 
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/60 via-white/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-56 z-[1] bg-gradient-to-t from-white/80 via-white/20 to-transparent" />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1]"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(248,245,242,0.92)_0%,rgba(248,245,242,0.72)_18%,rgba(248,245,242,0.38)_40%,rgba(248,245,242,0)_72%)]" />
+      </div>
 
       <motion.div
         style={{ y: textY, opacity: rawTextOpacity }}
@@ -67,16 +71,14 @@ export default function Hero() {
         animate="show"
         className="relative z-[2] h-full container-px mx-auto max-w-[1400px] flex flex-col justify-end pb-20 md:pb-28"
       >
-        <motion.span
-          variants={item}
-          className="text-[11px] md:text-xs font-semibold tracking-[0.32em] text-medical-800 mb-6"
-        >
-          [ {t.hero.eyebrow.toUpperCase()} ]
+        <div className="relative z-10 flex flex-col justify-end h-full pb-20 md:pb-28">
+        <motion.span variants={item} className="text-[11px] md:text-xs font-medium tracking-[0.32em] eyebrow-accent mb-6">
+          {t.hero.eyebrow.toUpperCase()}
         </motion.span>
 
         <h1
-          className="font-display font-bold text-slate-900 leading-[0.92] tracking-tight"
-          style={{ fontSize: 'clamp(2.75rem, 8.5vw, 7.5rem)' }}
+          className="institutional-heading text-medical-950 leading-[0.94] tracking-tight"
+          style={{ fontSize: 'clamp(2.1rem, 5vw, 4.2rem)' }}
         >
           {t.hero.title.split('\n').map((line) => (
             <span key={line} className="block overflow-hidden">
@@ -89,27 +91,37 @@ export default function Hero() {
 
         <motion.p
           variants={item}
-          className="mt-6 max-w-2xl text-sm md:text-lg leading-relaxed text-slate-700"
+          className="mt-6 max-w-2xl text-sm md:text-lg leading-relaxed text-[#504b4c]"
         >
           {t.hero.subtitle}
         </motion.p>
 
+        {t.hero.supportingLine && (
+          <motion.p
+            variants={item}
+            className="mt-3 text-xs md:text-sm text-[#504b4c]/88"
+          >
+            {t.hero.supportingLine}
+          </motion.p>
+        )}
+
         <motion.a
           variants={item}
           href="#about"
-          className="mt-10 md:mt-14 inline-flex items-center gap-3 text-slate-800 text-sm md:text-base font-medium group w-max"
+          className="mt-10 md:mt-14 inline-flex items-center gap-3 text-[#504b4c] text-sm md:text-base font-medium group w-max"
           whileHover={{ x: 4 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         >
           <motion.span
-            className="grid place-items-center h-9 w-9 rounded-full border border-slate-900/40 group-hover:border-medical-700 group-hover:bg-medical-700 group-hover:text-white transition-colors"
+            className="grid place-items-center h-9 w-9 rounded-full border border-[#504b4c]/30 bg-white/45 group-hover:border-medical-700 group-hover:bg-medical-700 group-hover:text-white transition-colors"
             animate={{ y: [0, 4, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           >
             <ArrowDown className="h-4 w-4" />
           </motion.span>
-          <span className="group-hover:text-medical-700 transition-colors">Scroll to website</span>
+          <span className="group-hover:text-medical-700 transition-colors">{t.hero.scroll}</span>
         </motion.a>
+        </div>
       </motion.div>
     </section>
   );

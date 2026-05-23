@@ -26,7 +26,11 @@ export default function DepartmentsCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.75, delay: 0.1 }}
-          className="mt-6 text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 text-balance"
+          className="mt-6 font-normal text-slate-900 text-balance leading-[1.02]"
+          style={{
+            fontFamily: 'Times New Roman, Times, serif',
+            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+          }}
         >
           {c.title}
         </motion.h2>

@@ -4,16 +4,12 @@ import Reveal from '../components/Reveal';
 import { useLanguage } from '../context/LanguageContext';
 import amcExterior from '../assets/amc/amc-exterior.jpg';
 import amcRoom from '../assets/amc/amc-room.jpg';
-import amcWalkInClinic from '../assets/amc/amc-walkin-clinic.jpg';
-import amcAerial from '../assets/amc/amc-aerial.jpg';
+import fachadacsl from '../assets/amc/fachadacsl.webp';
+import fachadasjd from '../assets/amc/fachadasjd.webp';
 
 const icons = [ScanLine, Scissors, BedDouble, FlaskConical];
-const images = [
-  amcExterior,
-  amcRoom,
-  amcWalkInClinic,
-  amcAerial,
-];
+const images = [amcExterior, amcRoom, fachadacsl, fachadasjd];
+const imagePositions = ['center center', 'center center', 'center 62%', 'center 56%'];
 
 export default function Technology() {
   const { t } = useLanguage();
@@ -25,7 +21,7 @@ export default function Technology() {
           title={t.technology.title}
           subtitle={t.technology.subtitle}
         />
-        <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {t.technology.features.map((f, i) => {
             const Icon = icons[i] ?? ScanLine;
             return (
@@ -35,6 +31,7 @@ export default function Technology() {
                     <img
                       src={images[i]}
                       alt={f.title}
+                      style={{ objectPosition: imagePositions[i] ?? 'center center' }}
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />

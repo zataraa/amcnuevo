@@ -3,7 +3,7 @@ import { ShieldCheck, Leaf, Microscope, User as User2, TrendingUp, MessageCircle
 import Reveal from '../../components/Reveal';
 import SectionHeader from '../../components/SectionHeader';
 import { useLanguage } from '../../context/LanguageContext';
-import amcAerial from '../../assets/amc/amc-aerial.jpg';
+import amcAerial from '../../assets/amc/about/about-quality-aerial.jpg';
 
 const pillarIcons = [ShieldCheck, Leaf, Microscope, User2, TrendingUp, MessageCircle];
 

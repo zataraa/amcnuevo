@@ -6,49 +6,14 @@ import Footer from '../sections/Footer';
 import WhatsAppFloat from '../components/WhatsAppFloat';
 import InnerPageHeader from '../components/InnerPageHeader';
 import amcAerial from '../assets/amc/amc-aerial.jpg';
+import { useLanguage } from '../context/LanguageContext';
 
-const SPECIALTIES = [
-  'Internal Medicine',
-  'Cardiology',
-  'Pediatrics',
-  'Gynecology',
-  'Orthopedics',
-  'Emergency Medicine',
-  'General Surgery',
-  'Dermatology',
-  'Neurology',
-  'Diagnostic Imaging',
-];
-
-const INFO = [
-  {
-    icon: MapPin,
-    label: 'Address',
-    value: 'Paseo de la Marina #4116, Col. El Médano',
-    sub: 'Cabo San Lucas, B.C.S., C.P. 23453',
-    href: 'https://maps.google.com/?q=Paseo+de+la+Marina+4116+Cabo+San+Lucas+BCS',
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    value: '+52 (624) 143-4911',
-    sub: 'Monday to Sunday: 24 hours',
-    href: 'tel:+526241434911',
-  },
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'info@amchospitals.com',
-    sub: 'We reply within 24 hours',
-    href: 'mailto:info@amchospitals.com',
-  },
-  {
-    icon: Clock,
-    label: 'Hours',
-    value: 'Monday to Sunday: 24 hours',
-    sub: 'AMC Hospital',
-    href: null,
-  },
+const infoIcons = [MapPin, Phone, Mail, Clock];
+const infoHrefs = [
+  'https://maps.google.com/?q=Paseo+de+la+Marina+4116+Cabo+San+Lucas+BCS',
+  'tel:+526241434911',
+  'mailto:info@amchospitals.com',
+  null,
 ];
 
 type FormState = {
@@ -72,6 +37,8 @@ const container = {
 };
 
 export default function ContactPage() {
+  const { t } = useLanguage();
+  const page = t.contactPage;
   const [form, setForm] = useState<FormState>({ name: '', email: '', phone: '', specialty: '', message: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -79,11 +46,11 @@ export default function ContactPage() {
 
   function validate(): boolean {
     const e: Errors = {};
-    if (!form.name.trim()) e.name = 'Please enter your full name';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Please enter a valid email';
-    if (!form.phone.trim()) e.phone = 'Please enter a phone number';
-    if (!form.specialty) e.specialty = 'Please select a specialty';
-    if (!form.message.trim()) e.message = 'Please include a short message';
+    if (!form.name.trim()) e.name = t.contact.form.errors.name;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t.contact.form.errors.email;
+    if (!form.phone.trim()) e.phone = t.contact.form.errors.phone;
+    if (!form.specialty) e.specialty = t.contact.form.errors.specialty;
+    if (!form.message.trim()) e.message = t.contact.form.errors.message;
     setErrors(e);
     return Object.keys(e).length === 0;
   }
@@ -108,16 +75,47 @@ export default function ContactPage() {
       <Navbar />
       <main>
         <InnerPageHeader
-          eyebrow="Get in Touch"
-          title="Contact\nUs"
-          subtitle="Request an appointment, ask a question, or find us in Cabo San Lucas. Our team is here to help, 24 hours a day."
-          breadcrumb="Contact Us"
+          eyebrow={page.hero.eyebrow}
+          title={page.hero.title}
+          subtitle={page.hero.subtitle}
+          breadcrumb={page.hero.breadcrumb}
           image={amcAerial}
-          imageAlt="AMC Hospitals campus aerial view"
+          imageAlt={page.hero.imageAlt}
         />
 
+        {/* Locations (full list) */}
+        <section className="bg-white pt-12 md:pt-14 pb-0">
+          <div className="container-px mx-auto max-w-[1400px]">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">{page.locations.eyebrow}</p>
+              <h2 className="mt-3 text-2xl md:text-3xl font-bold tracking-tight text-slate-900 font-[family-name:Times_New_Roman,Times,serif]">
+                {page.locations.titlePrefix} <span className="text-medical-700">{page.locations.titleAccent}</span> {page.locations.titleSuffix}
+              </h2>
+              <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">
+                {page.locations.subtitle}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {t.footer.locations.map((location) => (
+                <div key={location.name} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-slate-500">{location.name}</div>
+                  <a
+                    className="mt-2 inline-block text-slate-900 text-base font-semibold tracking-tight hover:text-medical-700 transition-colors"
+                    href={`tel:${location.phone.replace(/[^+\\d]/g, '')}`}
+                  >
+                    {location.phone}
+                  </a>
+                  <div className="mt-3 text-sm text-slate-600 leading-relaxed">{location.address}</div>
+                  <div className="mt-3 text-xs text-slate-500">{location.hours}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Info cards */}
-        <section className="bg-white pt-16 pb-0">
+        <section className="bg-white pt-14 md:pt-16 pb-0">
           <div className="container-px mx-auto max-w-[1400px]">
             <motion.div
               variants={container}
@@ -126,7 +124,11 @@ export default function ContactPage() {
               viewport={{ once: true }}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
             >
-              {INFO.map(({ icon: Icon, label, value, sub, href }) => (
+              {page.infoCards.map(({ label, value, sub }, index) => {
+                const Icon = infoIcons[index] ?? MapPin;
+                const href = infoHrefs[index];
+
+                return (
                 <motion.div key={label} variants={item}>
                   {href ? (
                     <a
@@ -143,7 +145,8 @@ export default function ContactPage() {
                     </div>
                   )}
                 </motion.div>
-              ))}
+                );
+              })}
             </motion.div>
           </div>
         </section>
@@ -163,7 +166,7 @@ export default function ContactPage() {
               >
                 <div className="overflow-hidden rounded-2xl border border-slate-100 shadow-sm aspect-[4/3] lg:aspect-auto lg:h-[520px]">
                   <iframe
-                    title="AMC Hospitals location"
+                    title={page.formPanel.mapLabel}
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.7!2d-109.9167!3d22.8893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86af4b3b8b2b2b2b%3A0x0!2sPaseo+de+la+Marina+4116%2C+Cabo+San+Lucas%2C+B.C.S.!5e0!3m2!1sen!2smx!4v1"
                     width="100%"
                     height="100%"
@@ -182,7 +185,7 @@ export default function ContactPage() {
                   className="inline-flex items-center gap-2 text-sm font-semibold text-medical-700 hover:text-medical-800 transition-colors"
                 >
                   <MapPin className="h-4 w-4 flex-none" />
-                  Paseo de la Marina #4116, Col. El Médano, Cabo San Lucas, B.C.S., C.P. 23453
+                  {page.formPanel.mapLabel}
                   <ChevronRight className="h-3.5 w-3.5 flex-none" />
                 </a>
               </motion.div>
@@ -201,16 +204,16 @@ export default function ContactPage() {
                       <CheckCircle className="h-8 w-8" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-slate-900">Request received</h3>
+                      <h3 className="text-xl font-semibold text-slate-900">{page.formPanel.successTitle}</h3>
                       <p className="mt-2 text-slate-500 text-sm leading-relaxed max-w-xs">
-                        Thank you. Our care team will get back to you shortly.
+                        {page.formPanel.successText}
                       </p>
                     </div>
                     <button
                       onClick={() => setSuccess(false)}
                       className="mt-2 text-sm font-medium text-medical-700 hover:text-medical-800 transition-colors"
                     >
-                      Send another request
+                      {page.formPanel.sendAnother}
                     </button>
                   </div>
                 ) : (
@@ -218,26 +221,26 @@ export default function ContactPage() {
                     <div className="mb-8">
                       <span className="inline-flex items-center gap-2 rounded-full border border-medical-200 bg-medical-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-medical-700 mb-3">
                         <span className="h-1.5 w-1.5 rounded-full bg-medical-500" />
-                        Appointment Request
+                        {page.formPanel.eyebrow}
                       </span>
-                      <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-                        Request an <span className="text-medical-700">appointment</span>
+                      <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight font-[family-name:Times_New_Roman,Times,serif]">
+                        {page.formPanel.titlePrefix} <span className="text-medical-700">{page.formPanel.titleAccent}</span>
                       </h2>
-                      <p className="mt-2 text-sm text-slate-500">All requests are handled with confidentiality and care.</p>
+                      <p className="mt-2 text-sm text-slate-500">{page.formPanel.note}</p>
                     </div>
 
                     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <Field label="Full name" error={errors.name}>
+                        <Field label={t.contact.form.name} error={errors.name}>
                           <input
                             type="text"
-                            placeholder="Your full name"
+                            placeholder={t.contact.form.namePlaceholder}
                             value={form.name}
                             onChange={(e) => field('name', e.target.value)}
                             className={input(!!errors.name)}
                           />
                         </Field>
-                        <Field label="Phone number" error={errors.phone}>
+                        <Field label={t.contact.form.phone} error={errors.phone}>
                     <input
                       type="tel"
                       placeholder="+52 624 000 0000"
@@ -248,33 +251,33 @@ export default function ContactPage() {
                         </Field>
                       </div>
 
-                      <Field label="Email address" error={errors.email}>
+                      <Field label={t.contact.form.email} error={errors.email}>
                         <input
                           type="email"
-                          placeholder="name@example.com"
+                          placeholder={t.contact.form.emailPlaceholder}
                           value={form.email}
                           onChange={(e) => field('email', e.target.value)}
                           className={input(!!errors.email)}
                         />
                       </Field>
 
-                      <Field label="Specialty" error={errors.specialty}>
+                      <Field label={t.contact.form.specialty} error={errors.specialty}>
                         <select
                           value={form.specialty}
                           onChange={(e) => field('specialty', e.target.value)}
                           className={input(!!errors.specialty) + ' bg-white'}
                         >
-                          <option value="">Select a specialty</option>
-                          {SPECIALTIES.map((s) => (
+                          <option value="">{t.contact.form.specialtyPlaceholder}</option>
+                          {page.specialties.map((s) => (
                             <option key={s} value={s}>{s}</option>
                           ))}
                         </select>
                       </Field>
 
-                      <Field label="Message" error={errors.message}>
+                      <Field label={t.contact.form.message} error={errors.message}>
                         <textarea
                           rows={4}
-                          placeholder="Tell us briefly how we can help"
+                          placeholder={t.contact.form.messagePlaceholder}
                           value={form.message}
                           onChange={(e) => field('message', e.target.value)}
                           className={input(!!errors.message) + ' resize-none'}
@@ -289,12 +292,12 @@ export default function ContactPage() {
                         {submitting ? (
                           <>
                             <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                            Sending…
+                            {t.contact.form.submitting}
                           </>
                         ) : (
                           <>
                             <Send className="h-4 w-4" />
-                            Send Request
+                            {t.contact.form.submit}
                           </>
                         )}
                       </button>
@@ -305,6 +308,7 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+
       </main>
       <Footer />
       <WhatsAppFloat />

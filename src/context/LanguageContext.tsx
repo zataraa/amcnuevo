@@ -16,7 +16,7 @@ function detectInitialLang(): Lang {
   const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
   if (stored && stored in dictionaries) return stored;
   const nav = window.navigator.language?.slice(0, 2).toLowerCase();
-  if (nav === 'es' || nav === 'fr') return nav as Lang;
+  if (nav === 'es') return nav as Lang;
   return 'en';
 }
 

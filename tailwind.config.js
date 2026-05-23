@@ -17,6 +17,10 @@ export default {
           900: '#4a2638',
           950: '#2a1220',
         },
+        amc: {
+          teal: '#01ae9e',
+          charcoal: '#504b4c',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

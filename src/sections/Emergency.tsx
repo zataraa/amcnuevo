@@ -17,7 +17,7 @@ export default function Emergency() {
               loading="lazy"
             />
           </div>
-          <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
+          <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[rgba(1,174,158,0.18)] blur-3xl" />
 
           <div className="relative grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
@@ -50,7 +50,7 @@ export default function Emergency() {
               {t.emergency.stats.map((s, i) => (
                 <Reveal key={i} delay={0.15 + i * 0.08}>
                   <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur p-5">
-                    <div className="font-display font-bold text-3xl">{s.value}</div>
+                    <div className="font-display font-semibold text-3xl">{s.value}</div>
                     <div className="mt-1 text-sm text-white/75">{s.label}</div>
                   </div>
                 </Reveal>

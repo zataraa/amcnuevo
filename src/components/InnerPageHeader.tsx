@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import { Link } from '../router';
+import { useLanguage } from '../context/LanguageContext';
 
 type Props = {
   eyebrow: string;
@@ -36,6 +37,7 @@ export default function InnerPageHeader({
   image,
   imageAlt = '',
 }: Props) {
+  const { t } = useLanguage();
   const parts = title.split('\n');
   const firstLine = parts[0] ?? '';
   const accentLine = parts[1] ?? '';
@@ -64,13 +66,13 @@ export default function InnerPageHeader({
       <div
         className="absolute inset-0 z-[1] pointer-events-none opacity-[0.035]"
         style={{
-          backgroundImage: 'radial-gradient(circle, #6e3550 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, rgba(1,174,158,0.9) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
         }}
       />
 
       {/* Very subtle brand accent strip on the left edge */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-medical-200 via-medical-400 to-medical-200 z-[2]" />
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-medical-200 via-amc-teal to-medical-300 z-[2]" />
 
       {/* Content */}
       <motion.div
@@ -83,15 +85,15 @@ export default function InnerPageHeader({
           {/* Eyebrow */}
           <motion.span
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-medical-200 bg-medical-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.26em] text-medical-700 mb-6"
+            className="inline-flex items-center gap-2 rounded-full border border-medical-200 bg-medical-50 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.26em] eyebrow-accent mb-6"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-medical-500" />
+            <span className="h-1.5 w-1.5 rounded-full eyebrow-dot" />
             {eyebrow}
           </motion.span>
 
           {/* Title */}
           <h1
-            className="font-display font-bold tracking-tight leading-[1.05]"
+            className="institutional-heading tracking-tight leading-[1.05]"
             style={{ fontSize: 'clamp(1.8rem, 4.5vw, 4rem)' }}
           >
             {firstLine && (
@@ -113,7 +115,7 @@ export default function InnerPageHeader({
           {/* Subtitle */}
           <motion.p
             variants={item}
-            className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed max-w-xl"
+            className="mt-5 text-base md:text-lg text-[#504b4c]/82 leading-relaxed max-w-xl"
           >
             {subtitle}
           </motion.p>
@@ -122,10 +124,10 @@ export default function InnerPageHeader({
           {breadcrumb && (
             <motion.div
               variants={item}
-              className="mt-7 flex items-center gap-1.5 text-xs text-slate-400"
+              className="mt-7 flex items-center gap-1.5 text-xs text-[#504b4c]/55"
             >
               <Link to="/" className="hover:text-medical-600 transition-colors font-medium">
-                Home
+                {t.nav.home}
               </Link>
               <ChevronRight className="h-3 w-3 flex-none" />
               <span className="text-medical-600 font-semibold">{breadcrumb}</span>
